@@ -55,22 +55,52 @@ Trained and evaluated on the **UTA-RLDD** eye-blink temporal dataset (`27,635` s
 
 ## Quick Start
 
-### 1. Setup Environment (Python 3.11 recommended)
-```bash
-git clone https://github.com/faizgeorgie9/drowy.git
-cd drowy
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Linux / macOS:
-source .venv/bin/activate
+> **Prerequisite:** **Python 3.11 (64-bit)** is required for prebuilt `mediapipe` and `numpy` wheels (Python 3.13/3.14 is not yet supported by `mediapipe==0.10.x`).
 
+### 1. Setup & Run on Windows (PowerShell)
+```powershell
+cd C:\
+git clone https://github.com/faizgeorgie9/drowy.git test_drowy
+cd test_drowy
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+python app.py --source 0
+```
+*(Make sure `(.venv)` appears at the start of your prompt before running `pip install`.)*
+
+### Troubleshooting: Using Windows Command Prompt (CMD) or Hit a `numpy` Build Error?
+If you are using **Command Prompt (`cmd.exe`)** instead of PowerShell, `.ps1` will not activate `.venv` and `pip` may fall back to your global Python version (causing a `numpy` / Meson compiler error). Run these commands instead inside `test_drowy`:
+
+```cmd
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py --source 0
 ```
 
-### 2. Run Real-Time Detection
+> **Tip (No-Activation Alternative):** You can also bypass activation completely in either CMD or PowerShell:
+> ```cmd
+> .venv\Scripts\python.exe -m pip install --upgrade pip
+> .venv\Scripts\python.exe -m pip install -r requirements.txt
+> .venv\Scripts\python.exe app.py --source 0
+> ```
 
-**From Webcam:**
+### Setup & Run on Linux / macOS
+```bash
+git clone https://github.com/faizgeorgie9/drowy.git test_drowy
+cd test_drowy
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python app.py --source 0
+```
+
+### 2. Other Run Modes (Video File, RTSP CCTV, Headless)
+
+**From Webcam (press `q` to quit):**
 ```bash
 python app.py --source 0
 ```
@@ -88,6 +118,11 @@ python app.py --source "rtsp://user:password@camera-ip:554/stream1" --no-display
 **Save Annotated Output Video:**
 ```bash
 python app.py --source "dataset/Sampel_img/fast blink.mp4" --no-display --output output/demo.mp4
+```
+
+**Optional Sensitivity Tuning (depending on lighting/camera angle):**
+```bash
+python app.py --source 0 --ear-threshold 0.21 --microsleep-sec 1.5
 ```
 
 ### 3. Retrain & Re-evaluate Model
